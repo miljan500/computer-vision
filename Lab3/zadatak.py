@@ -55,30 +55,27 @@ def GetNewFrameSizeAndMatrix(HomographyMatrix, Sec_ImageShape, Base_ImageShape):
     min_x, max_x = int(round(min(x))), int(round(max(x)))
     min_y, max_y = int(round(min(y))), int(round(max(y)))
 
-    New_Width = max_x
-    New_Height = max_y
-    Correction = [0, 0]
-    if min_x < 0:
-        New_Width -= min_x
-        Correction[0] = abs(min_x)
-    if min_y < 0:
-        New_Height -= min_y
-        Correction[1] = abs(min_y)
+    Correction = [abs(min_x) if min_x < 0 else 0,
+                  abs(min_y) if min_y < 0 else 0]
 
-    if New_Width < Base_ImageShape[1] + Correction[0]:
-        New_Width = Base_ImageShape[1] + Correction[0]
-    if New_Height < Base_ImageShape[0] + Correction[1]:
-        New_Height = Base_ImageShape[0] + Correction[1]
+    New_Width = max(Base_ImageShape[1], max_x) + Correction[0]
+    New_Height = max(Base_ImageShape[0], max_y) + Correction[1]
 
     x = np.add(x, Correction[0])
     y = np.add(y, Correction[1])
-    OldInitialPoints = np.float32([[0, 0],
-                                   [Width - 1, 0],
-                                   [Width - 1, Height - 1],
-                                   [0, Height - 1]])
-    NewFinalPonts = np.float32(np.array([x, y]).transpose())
 
-    HomographyMatrix = cv.getPerspectiveTransform(OldInitialPoints, NewFinalPonts)
+    OldInitialPoints = np.float32([
+        [0, 0],
+        [Width - 1, 0],
+        [Width - 1, Height - 1],
+        [0, Height - 1]
+    ])
+
+    NewFinalPoints = np.float32(np.array([x, y]).transpose())
+
+    HomographyMatrix = cv.getPerspectiveTransform(
+        OldInitialPoints, NewFinalPoints
+    )
 
     return [New_Height, New_Width], Correction, HomographyMatrix
 
