@@ -18,3 +18,7 @@ Zadatak je ukloniti periodični šum sa slike pomoću **Furijeove transformacije
 ## Lab2
 Zadatak je implementirati Comic filter koji fotografiju pretvara u stilizovanu sliku nalik stripu, primenom **Gausovog** i **medijanog filtriranja**, **Canny detekcije ivica**, podebljavanja i bojenja ivica u crno, kao i kvantizacije boja na osam nivoa.
 <img width="1197" height="449" alt="image" src="https://github.com/user-attachments/assets/3f06bdd7-7129-4df8-8446-a68d21a53627" />
+
+## Lab3
+Zadatak je spojiti tri delimično preklopljene fotografije. Za pronalaženje i uparivanje karakterističnih tačaka koristi se **SIFT detektor**, dok se **homografska matrica** određuje pomoću **RANSAC** algoritma (**findHomography**). Dobijena homografija koristi se za perspektivnu transformaciju slika (**warpPerspective**) i njihovo konačno spajanje u panoramu.
+<img width="1900" height="964" alt="image" src="https://github.com/user-attachments/assets/50808abf-b5dc-47f1-a437-b5568a252090" />
